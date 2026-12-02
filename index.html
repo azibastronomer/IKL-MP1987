@@ -1,386 +1,1039 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#050505">
-<title>IKL-MP1987 — Download</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --red:#ef0000;
-  --red-dark:#8b0000;
-  --black:#030303;
-  --panel:#0a0a0a;
-  --text:#f5f5f5;
-  --muted:#9a9a9a;
-  --border:#242424;
-}
-html{scroll-behavior:smooth}
-body{
-  min-height:100%;
-  background:var(--black);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
-}
-a{color:inherit;text-decoration:none}
-.container{width:min(1120px,calc(100% - 32px));margin:auto}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IKL Technologies™ | Official Hub</title>
 
-/* Background */
-.bg{
-  position:fixed;
-  inset:0;
-  z-index:-2;
-  background:
-    radial-gradient(circle at 20% 20%,rgba(239,0,0,.16),transparent 28%),
-    radial-gradient(circle at 80% 30%,rgba(239,0,0,.10),transparent 26%),
-    radial-gradient(circle at 50% 90%,rgba(120,0,0,.16),transparent 30%),
-    #020202;
-}
-.waves{
-  position:fixed;
-  inset:auto 0 0 0;
-  height:42vh;
-  z-index:-1;
-  opacity:.45;
-  overflow:hidden;
-}
-.wave{
-  position:absolute;
-  left:-10%;
-  width:120%;
-  height:100%;
-  border:2px solid rgba(239,0,0,.28);
-  border-color:rgba(239,0,0,.28) transparent transparent transparent;
-  border-radius:50%;
-  animation:drift 11s ease-in-out infinite alternate;
-}
-.wave:nth-child(2){top:20%;animation-duration:13s;opacity:.75}
-.wave:nth-child(3){top:38%;animation-duration:15s;opacity:.55}
-.wave:nth-child(4){top:56%;animation-duration:17s;opacity:.35}
-@keyframes drift{
-  from{transform:translateX(-3%) rotate(-2deg) scaleY(.9)}
-  to{transform:translateX(3%) rotate(2deg) scaleY(1.08)}
-}
+  <style>
+    :root {
+      --crimson: #B00020;
+      --crimson-bright: #d40026;
+      --crimson-glow: rgba(176, 0, 32, 0.45);
+      --crimson-soft: rgba(176, 0, 32, 0.16);
+      --silver: #d6dbe0;
+      --muted: #9da4ad;
+      --bg-dark: #050505;
+      --card-bg: rgba(12, 12, 14, 0.82);
+    }
 
-/* Header */
-header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  backdrop-filter:blur(16px);
-  background:rgba(3,3,3,.72);
-  border-bottom:1px solid rgba(255,255,255,.06);
-}
-.nav{
-  height:68px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.logo{font-weight:900;letter-spacing:2px}
-.logo span{color:var(--red)}
-.nav-links{display:flex;gap:22px;color:var(--muted);font-size:14px}
-.nav-links a:hover{color:#fff}
-@media(max-width:640px){.nav-links{display:none}}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
 
-/* Hero */
-.hero{
-  min-height:calc(100vh - 68px);
-  display:grid;
-  place-items:center;
-  padding:72px 0 90px;
-}
-.hero-content{
-  text-align:center;
-  max-width:900px;
-}
-.badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:8px 13px;
-  border:1px solid rgba(239,0,0,.35);
-  border-radius:999px;
-  background:rgba(239,0,0,.08);
-  color:#ffb3b3;
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.4px;
-}
-.pulse{
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--red);
-  box-shadow:0 0 14px var(--red);
-}
-h1{
-  margin-top:24px;
-  font-size:clamp(48px,10vw,112px);
-  line-height:.9;
-  letter-spacing:-4px;
-}
-h1 span{
-  color:var(--red);
-  text-shadow:0 0 34px rgba(239,0,0,.34);
-}
-.tagline{
-  margin:24px auto 0;
-  max-width:720px;
-  color:var(--muted);
-  font-size:clamp(16px,2vw,20px);
-  line-height:1.65;
-}
-.actions{
-  margin-top:34px;
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:14px;
-}
-.button{
-  min-height:52px;
-  padding:0 22px;
-  border-radius:999px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  font-weight:900;
-  letter-spacing:.2px;
-  transition:.2s ease;
-}
-.button.primary{
-  color:#fff;
-  background:linear-gradient(135deg,var(--red),#990000);
-  box-shadow:0 14px 38px rgba(239,0,0,.26);
-}
-.button.primary:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(239,0,0,.35)}
-.button.secondary{
-  color:#ddd;
-  background:#111;
-  border:1px solid var(--border);
-}
-.button.secondary:hover{border-color:#555;color:#fff}
-.version{
-  margin-top:18px;
-  color:#777;
-  font-size:13px;
-}
+    body {
+      background: var(--bg-dark);
+      color: var(--silver);
+      overflow-x: hidden;
+    }
 
-/* Sections */
-section{padding:74px 0}
-.section-title{
-  font-size:clamp(30px,5vw,48px);
-  letter-spacing:-1px;
-  margin-bottom:12px;
-}
-.section-sub{color:var(--muted);line-height:1.6;max-width:720px}
-.grid{
-  margin-top:30px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{
-  min-height:168px;
-  padding:22px;
-  background:linear-gradient(180deg,rgba(18,18,18,.92),rgba(8,8,8,.92));
-  border:1px solid var(--border);
-  border-radius:18px;
-}
-.card:hover{border-color:rgba(239,0,0,.35);transform:translateY(-2px)}
-.card{transition:.2s ease}
-.icon{
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  background:rgba(239,0,0,.12);
-  color:var(--red);
-  font-size:20px;
-  margin-bottom:16px;
-}
-.card h3{font-size:18px;margin-bottom:8px}
-.card p{color:var(--muted);line-height:1.55;font-size:14px}
+    /* ===================== */
+    /* BOOT SCREEN */
+    /* ===================== */
+    .boot-screen {
+      position: fixed;
+      inset: 0;
+      background: #030303;
+      z-index: 99999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px;
+      transition: opacity 0.9s ease;
+    }
 
-/* Steps */
-.steps{
-  margin-top:30px;
-  display:grid;
-  gap:12px;
-  counter-reset:step;
-}
-.step{
-  position:relative;
-  padding:20px 20px 20px 72px;
-  background:#090909;
-  border:1px solid var(--border);
-  border-radius:16px;
-  color:var(--muted);
-  line-height:1.55;
-}
-.step strong{color:#fff}
-.step::before{
-  counter-increment:step;
-  content:counter(step);
-  position:absolute;
-  left:20px;
-  top:20px;
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:#fff;
-  background:var(--red);
-  font-weight:900;
-}
+    .boot-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
 
-/* Warning */
-.note{
-  margin-top:22px;
-  padding:16px 18px;
-  border:1px solid rgba(239,0,0,.28);
-  background:rgba(239,0,0,.07);
-  color:#d8d8d8;
-  line-height:1.55;
-  border-radius:14px;
-}
-.note strong{color:#ffb3b3}
+    .boot-title span {
+      color: var(--crimson);
+      text-shadow: 0 0 16px var(--crimson-glow);
+    }
 
-/* Footer */
-footer{
-  padding:34px 0 46px;
-  color:#666;
-  text-align:center;
-  border-top:1px solid #171717;
-}
-footer strong{color:var(--red)}
-</style>
-<base target="_blank">
+    .boot-text {
+      margin-top: 25px;
+      font-size: 14px;
+      opacity: 0.85;
+      line-height: 1.8;
+      text-align: center;
+      max-width: 650px;
+      color: var(--silver);
+      font-family: monospace;
+      min-height: 160px;
+    }
+
+    .loading-bar {
+      margin-top: 25px;
+      width: 100%;
+      max-width: 520px;
+      height: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(176, 0, 32, 0.5);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .loading-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7a0016, var(--crimson), #e01137);
+      box-shadow: 0 0 20px var(--crimson-glow);
+      transition: width 0.2s;
+    }
+
+    .boot-status {
+      margin-top: 14px;
+      font-size: 12px;
+      opacity: 0.75;
+      letter-spacing: 1px;
+      font-family: monospace;
+      color: var(--silver);
+    }
+
+    .boot-fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ===================== */
+    /* BACKGROUND EFFECTS */
+    /* ===================== */
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(176, 0, 32, 0.24), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(176, 0, 32, 0.16), transparent 65%),
+        radial-gradient(circle at center, rgba(176, 0, 32, 0.08), transparent 70%);
+      z-index: -5;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -4;
+      opacity: 0.55;
+    }
+
+    .grid {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(176, 0, 32, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(176, 0, 32, 0.08) 1px, transparent 1px);
+      background-size: 70px 70px;
+      opacity: 0.14;
+      z-index: -2;
+      animation: gridMove 8s linear infinite;
+    }
+
+    @keyframes gridMove {
+      from { transform: translateY(0px); }
+      to { transform: translateY(70px); }
+    }
+
+    /* ===================== */
+    /* HEADER */
+    /* ===================== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 60px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 5, 6, 0.72);
+      border-bottom: 1px solid rgba(176, 0, 32, 0.22);
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .logo span {
+      color: var(--crimson);
+      text-shadow: 0 0 12px var(--crimson-glow);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--silver);
+      margin-left: 22px;
+      font-size: 13px;
+      opacity: 0.72;
+      transition: 0.2s;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--crimson-bright);
+    }
+
+    /* ===================== */
+    /* SECTION STYLING */
+    /* ===================== */
+    section {
+      padding: 85px 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .section-box {
+      max-width: 1050px;
+      width: 100%;
+      padding: 60px;
+      border-radius: 22px;
+      background: var(--card-bg);
+      border: 1px solid rgba(176, 0, 32, 0.28);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 50px rgba(176, 0, 32, 0.14);
+
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      will-change: opacity, transform;
+    }
+
+    .section-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-size: 40px;
+      font-weight: 950;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .section-title span {
+      color: var(--crimson);
+      text-shadow: 0 0 15px var(--crimson-glow);
+    }
+
+    .section-desc {
+      margin-top: 15px;
+      font-size: 15px;
+      color: var(--silver);
+      opacity: 0.85;
+      line-height: 1.7;
+      max-width: 740px;
+    }
+
+    .line {
+      margin-top: 28px;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--crimson), transparent);
+      opacity: 0.8;
+    }
+
+    /* ===================== */
+    /* HERO GLITCH TITLE & CTA */
+    /* ===================== */
+    .glitch {
+      font-size: 52px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      position: relative;
+      display: inline-block;
+      color: #ffffff;
+    }
+
+    header .glitch {
+      font-size: 18px;
+      letter-spacing: 3px;
+    }
+
+    .glitch span {
+      color: var(--crimson);
+      text-shadow: 0 0 15px var(--crimson-glow);
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      overflow: hidden;
+      opacity: 0.7;
+    }
+
+    .glitch::before {
+      color: var(--crimson);
+      z-index: -1;
+      animation: glitch1 2.5s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      color: var(--silver);
+      z-index: -2;
+      animation: glitch2 2.2s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch1 {
+      0% { clip-path: inset(0 0 80% 0); transform: translate(-2px, -2px); }
+      20% { clip-path: inset(20% 0 55% 0); transform: translate(2px, 0px); }
+      40% { clip-path: inset(55% 0 25% 0); transform: translate(-2px, 2px); }
+      60% { clip-path: inset(75% 0 10% 0); transform: translate(2px, -2px); }
+      80% { clip-path: inset(30% 0 45% 0); transform: translate(-1px, 1px); }
+      100% { clip-path: inset(0 0 80% 0); transform: translate(0px, 0px); }
+    }
+
+    @keyframes glitch2 {
+      0% { clip-path: inset(75% 0 0 0); transform: translate(2px, 1px); }
+      25% { clip-path: inset(40% 0 35% 0); transform: translate(-2px, 0px); }
+      50% { clip-path: inset(10% 0 65% 0); transform: translate(2px, -2px); }
+      75% { clip-path: inset(60% 0 15% 0); transform: translate(-1px, 2px); }
+      100% { clip-path: inset(75% 0 0 0); transform: translate(0px, 0px); }
+    }
+
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background: var(--crimson);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border: 1px solid var(--crimson);
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-bright);
+      box-shadow: 0 0 20px var(--crimson-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--silver);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border: 1px solid rgba(214, 219, 224, 0.22);
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--crimson);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* ===================== */
+    /* RELEASES / ECOSYSTEM GRID */
+    /* ===================== */
+    .hub-controls {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    #hubSearch {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(176, 0, 32, 0.3);
+      background: rgba(0, 0, 0, 0.7);
+      color: var(--silver);
+      outline: none;
+      font-size: 13px;
+    }
+
+    #hubSearch:focus {
+      border-color: var(--crimson);
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(176, 0, 32, 0.3);
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--silver);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--crimson-bright);
+      color: #ffffff;
+    }
+
+    .filter-btn.active {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: var(--crimson);
+      box-shadow: 0 0 15px var(--crimson-glow);
+    }
+
+    .hub-grid {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .hub-card {
+      padding: 24px;
+      border-radius: 18px;
+      background: rgba(6, 6, 8, 0.78);
+      border: 1px solid rgba(176, 0, 32, 0.24);
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--crimson);
+      box-shadow: 0 0 28px rgba(176, 0, 32, 0.22);
+    }
+
+    .hub-card h3 {
+      color: #ffffff;
+      font-size: 18px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .hub-card h3 span {
+      color: var(--crimson-bright);
+      font-size: 12px;
+      margin-left: 8px;
+      font-weight: 800;
+    }
+
+    .hub-card p {
+      font-size: 13px;
+      color: var(--silver);
+      opacity: 0.8;
+      line-height: 1.65;
+      margin-top: 6px;
+    }
+
+    .tags {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      border-radius: 999px;
+      border: 1px solid rgba(176, 0, 32, 0.35);
+      background: var(--crimson-soft);
+      color: var(--silver);
+    }
+
+    .card-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dl-btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--crimson);
+      background: var(--crimson);
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: 0.2s;
+    }
+
+    .dl-btn:hover {
+      background: var(--crimson-bright);
+      box-shadow: 0 0 15px var(--crimson-glow);
+    }
+
+    .dl-btn.outline {
+      background: transparent;
+      border-color: rgba(214, 219, 224, 0.25);
+      color: var(--silver);
+    }
+
+    .dl-btn.outline:hover {
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+
+    /* ===================== */
+    /* CONTACT FORM */
+    /* ===================== */
+    form {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 550px;
+    }
+
+    input, textarea {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(176, 0, 32, 0.3);
+      background: rgba(0, 0, 0, 0.7);
+      color: var(--silver);
+      outline: none;
+      font-size: 13px;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--crimson);
+    }
+
+    textarea {
+      resize: none;
+      height: 140px;
+    }
+
+    .submit-btn {
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--crimson);
+      color: #ffffff;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--crimson-bright);
+      box-shadow: 0 0 18px var(--crimson-glow);
+      transform: scale(1.01);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    @media (max-width: 950px) {
+      header {
+        padding: 18px 25px;
+      }
+
+      section {
+        padding: 75px 20px;
+      }
+
+      .section-box {
+        padding: 40px 25px;
+      }
+
+      .glitch {
+        font-size: 36px;
+      }
+
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("cHVg4TYzHoYvHEizg");
+    })();
+  </script>
 </head>
+
 <body>
-<div class="bg"></div>
-<div class="waves"><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div></div>
 
-<header>
-  <div class="container nav">
-    <a class="logo" href="#top"><span>IKL</span>-MP1987</a>
-    <nav class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#install">Install</a>
-      <a id="navGithub" href="https://github.com/YOUR_USERNAME/IKL-MP1987" target="_blank" rel="noopener">GitHub</a>
+  <!-- BOOT SCREEN -->
+  <div class="boot-screen" id="bootScreen">
+    <div class="boot-title">IKL <span>TECHNOLOGIES™</span></div>
+    <div class="boot-text" id="bootText"></div>
+
+    <div class="loading-bar">
+      <div class="loading-fill" id="loadingFill"></div>
+    </div>
+
+    <div class="boot-status" id="bootStatus">Initializing...</div>
+  </div>
+
+  <!-- Background -->
+  <canvas id="particles"></canvas>
+  <div class="glow-bg"></div>
+  <div class="grid"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo glitch" data-text="IKL TECHNOLOGIES™">
+      IKL <span>TECHNOLOGIES™</span>
+    </div>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#downloads">RELEASES</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="hero-content">
-      <div class="badge"><span class="pulse"></span> Private Beta — Android APK</div>
-      <h1><span>IKL</span>-MP1987</h1>
-      <p class="tagline">
-        A local-first Android music player with a custom reactive red waveform visualizer,
-        media notification controls, favorites, queueing, metadata editing, and your own IKL style.
+  <!-- HOME -->
+  <section id="home">
+    <div class="section-box reveal">
+      <h1 class="glitch" data-text="IKL TECHNOLOGIES™">
+        IKL <span>TECHNOLOGIES™</span>
+      </h1>
+
+      <p class="section-desc">
+        Centralized software distribution hub by <b style="color:#ffffff;">Izumi Kurogane</b>.
+        Direct releases, custom utilities, and hardware-linked builds forged in dark crimson and metallic silver.
       </p>
-      <div class="actions">
-        <a id="downloadButton" class="button primary" href="#" target="_blank" rel="noopener">⬇ Download APK</a>
-        <a id="githubButton" class="button secondary" href="#" target="_blank" rel="noopener">View on GitHub</a>
+
+      <div class="hero-actions">
+        <a href="#downloads" class="btn-primary">BROWSE RELEASES</a>
+        <a href="#contact" class="btn-secondary">GET IN TOUCH</a>
       </div>
-      <div class="version">Latest release: <span id="versionText">v1.0.0</span></div>
+
+      <div class="line"></div>
+
+      <p class="section-desc">
+        ⚡ Direct GitHub Releases binary hosting (<code>.exe</code> & <code>.apk</code>)<br>
+        🔄 Cross-device transfer & media tooling<br>
+        🖤 Pitch-black, metallic silver & <code>#B00020</code> crimson identity<br>
+        🕶️ "I'll see when it happens."
+      </p>
     </div>
   </section>
 
-  <section id="features">
-    <div class="container">
-      <h2 class="section-title">Built different.</h2>
-      <p class="section-sub">IKL-MP1987 is designed for local music, heavy customization, and a clean black/red experience.</p>
+  <!-- DOWNLOADS / RELEASES -->
+  <section id="downloads">
+    <div class="section-box reveal">
+      <h2 class="section-title">SOFTWARE <span>RELEASES</span></h2>
+      <p class="section-desc">
+        Grab the latest builds directly from GitHub Releases. Filter by platform or search by name.
+      </p>
 
-      <div class="grid">
-        <div class="card">
-          <div class="icon">〰</div>
-          <h3>Reactive Visualizer</h3>
-          <p>Layered red ribbons respond to kicks, bass, mids, vocals, and highs while staying mobile-friendly.</p>
+      <div class="line"></div>
+
+      <div class="hub-controls">
+        <input type="text" id="hubSearch" placeholder="Search software, builds, or features..." />
+
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">ALL</button>
+          <button class="filter-btn" data-filter="transfer">TRANSFER</button>
+          <button class="filter-btn" data-filter="audio">AUDIO</button>
+          <button class="filter-btn" data-filter="systems">SYSTEMS</button>
         </div>
-        <div class="card">
-          <div class="icon">♫</div>
-          <h3>Local Media Library</h3>
-          <p>Import music and video audio files, organize your library, search tracks, and edit metadata.</p>
+      </div>
+
+      <div class="hub-grid" id="hubGrid">
+
+        <!-- IKL TRANSFER -->
+        <div class="hub-card" data-category="transfer">
+          <div>
+            <h3>IKL Transfer™ <span>v1.0.0</span></h3>
+            <p>
+              Fast two-way local file transfer between Windows and Android built with Rust and Tauri.
+            </p>
+            <div class="tags">
+              <span class="tag">RUST + TAURI</span>
+              <span class="tag">WINDOWS</span>
+              <span class="tag">ANDROID</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <!-- Replace YOUR_USER/YOUR_REPO with your real GitHub Release asset URLs -->
+            <a class="dl-btn" href="https://github.com/azibastronomer/IKL-Technologies/releases/download/IKL-Transfer/IKL-Transfer.exe" download>
+              DOWNLOAD .EXE
+            </a>
+            <a class="dl-btn outline" href="https://github.com/azibastronomer/IKL-Technologies/releases/download/IKL-Transfer/IKL-Transfer.apk" download>
+              ANDROID .APK
+            </a>
+          </div>
         </div>
-        <div class="card">
-          <div class="icon">♥</div>
-          <h3>Favorites + Queue</h3>
-          <p>Save favorites, build a queue, resume your last session, and jump back into your music fast.</p>
+
+        <!-- IKL-MP1987 -->
+        <div class="hub-card" data-category="audio">
+          <div>
+            <h3>IKL-MP1987 <span>v1.0.0</span></h3>
+            <p>
+              Custom cross-device audio player featuring a custom boot sequence, clean lock-screen/library flow, and Cloudflare sync.
+            </p>
+            <div class="tags">
+              <span class="tag">CAPACITOR</span>
+              <span class="tag">CLOUDFLARE</span>
+              <span class="tag">AUDIO</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <!-- Replace YOUR_USER/YOUR_REPO with your real GitHub Release asset URL -->
+            <a class="dl-btn" href="https://github.com/azibastronomer/IKL-MP1987/releases/download/IKL-MP1987/IKL-MP1987.apk" download>
+              DOWNLOAD .APK
+            </a>
+            <a class="dl-btn outline" href="#contact">
+              REQUEST ACCESS
+            </a>
+          </div>
         </div>
-        <div class="card">
-          <div class="icon">▶</div>
-          <h3>Android Controls</h3>
-          <p>Play, pause, skip, and view track details directly from the Android media notification.</p>
+
+        <!-- NOVAX & OS R&D -->
+        <div class="hub-card" data-category="systems">
+          <div>
+            <h3>NovaX & IKL OS™ <span>IN DEV</span></h3>
+            <p>
+              Experimental operating system concepts, visual boot sequences, and custom hardware/TV box R&D under IKL Technologies™.
+            </p>
+            <div class="tags">
+              <span class="tag">BOOT SEQ</span>
+              <span class="tag">R&D</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="dl-btn outline" href="#about">
+              ECOSYSTEM STATUS
+            </a>
+          </div>
         </div>
-        <div class="card">
-          <div class="icon">✎</div>
-          <h3>Metadata Editor</h3>
-          <p>Edit title, artist, album, genre, year, track number, and custom tags from inside the app.</p>
+
+        <!-- ATMOS -->
+        <div class="hub-card" data-category="systems">
+          <div>
+            <h3>IKL ATMOS <span>IN DEV</span></h3>
+            <p>
+              Weather web dashboard and ESP32 sensor telemetry station hardware project.
+            </p>
+            <div class="tags">
+              <span class="tag">ESP32</span>
+              <span class="tag">TELEMETRY</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="dl-btn outline" href="#contact">
+              PROJECT NOTES
+            </a>
+          </div>
         </div>
-        <div class="card">
-          <div class="icon">⌁</div>
-          <h3>IKL Design</h3>
-          <p>A sharp black interface with red accents, fullscreen visualizer mode, and now-playing bar.</p>
-        </div>
+
       </div>
     </div>
   </section>
 
-  <section id="install">
-    <div class="container">
-      <h2 class="section-title">Install in minutes.</h2>
-      <p class="section-sub">Host the APK on GitHub Releases, then let visitors download it directly from this page.</p>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-box reveal">
+      <h2 class="section-title">ABOUT <span>IKL</span></h2>
+      <p class="section-desc">
+        IKL Technologies™ is an independent software and hardware tinkering hub built from scratch.
+        Every utility is designed to be direct, practical, and easy to deploy without bloated overhead.
+      </p>
 
-      <div class="steps">
-        <div class="step"><strong>Download the APK.</strong> Tap the download button above and wait for the file to finish.</div>
-        <div class="step"><strong>Allow installation.</strong> Android may ask you to allow your browser or file manager to install unknown apps.</div>
-        <div class="step"><strong>Open IKL-MP1987.</strong> Install the APK, launch the app, and import your local music.</div>
-      </div>
+      <div class="line"></div>
 
-      <div class="note">
-        <strong>Note:</strong> This page should link to a signed release APK from GitHub Releases.
-        Replace the placeholder GitHub paths in the script below with your real username, repository, and APK filename.
-      </div>
+      <p class="section-desc">
+        Hosted on GitHub Pages with binaries served via GitHub Releases so heavy desktop and mobile packages stay fast and accessible.
+      </p>
     </div>
   </section>
-</main>
 
-<footer>
-  <div class="container">
-    <strong>IKL</strong>-MP1987 · by <strong>IKL Technologies™</strong><br>
-    Built for local music.
-  </div>
-</footer>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-box reveal">
+      <h2 class="section-title">CONTACT <span>ZONE</span></h2>
+      <p class="section-desc">
+        Bug reports, feature ideas, collabs, or inquiries. Drop a message below.
+      </p>
 
-<script>
-/* =========================================================
-   UPDATE THESE TWO LINKS BEFORE PUBLISHING THE PAGE
-========================================================= */
+      <div class="line"></div>
 
-const GITHUB_REPO =
-    "https://github.com/azibastronomer/IKL-MP1987";
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <textarea name="message" placeholder="Your Message..." required></textarea>
+        <button type="submit" class="submit-btn">SEND MESSAGE</button>
+      </form>
 
-const APK_DOWNLOAD =
-    "https://github.com/azibastronomer/IKL-MP1987/releases/download/IKL-MP1987/app-debug.apk";
+      <div id="sendStatus" style="margin-top:15px; font-size:12px; opacity:0.8; font-family:monospace;"></div>
+    </div>
+  </section>
 
-document.getElementById("downloadButton").href =
-    APK_DOWNLOAD;
+  <footer>
+    © 2026 IKL Technologies™ | Built by Izumi Kurogane
+  </footer>
 
-document.getElementById("githubButton").href =
-    GITHUB_REPO;
+  <script>
+    /* ===================== */
+    /* RADAR BEEP AUDIO */
+    /* ===================== */
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-document.getElementById("navGithub").href =
-    GITHUB_REPO;
-</script>
+    document.addEventListener("click", () => {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    });
+
+    function radarBeep() {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(900, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.12);
+
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.18);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.2);
+    }
+
+  /* ===================== */
+    /* BOOT SCREEN (~1.5s) */
+    /* ===================== */
+    const bootLines = [
+      "[SYSTEM] Booting IKL Technologies™ Hub...",
+      "[CORE] Loading release index...",
+      "[NET] Linking GitHub Pages & Releases...",
+      "[FINAL] Ready."
+    ];
+
+    const bootText = document.getElementById("bootText");
+    const bootStatus = document.getElementById("bootStatus");
+    const loadingFill = document.getElementById("loadingFill");
+    const bootScreen = document.getElementById("bootScreen");
+
+    let lineIndex = 0;
+    let progress = 0;
+
+    function typeBoot() {
+      if (lineIndex < bootLines.length) {
+        bootText.innerHTML += (lineIndex > 0 ? "<br>" : "") + bootLines[lineIndex];
+        radarBeep();
+
+        lineIndex++;
+        progress = (lineIndex / bootLines.length) * 100;
+        loadingFill.style.width = progress + "%";
+        bootStatus.innerText = "Loading... " + Math.round(progress) + "%";
+
+        setTimeout(typeBoot, 280);
+      } else {
+        radarBeep();
+        bootStatus.innerText = "Complete.";
+
+        setTimeout(() => {
+          bootScreen.classList.add("boot-fade-out");
+        }, 350);
+      }
+    }
+
+    typeBoot();
+
+    /* ===================== */
+    /* PARTICLES BACKGROUND */
+    /* ===================== */
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    function createParticles() {
+      particles = [];
+      for (let i = 0; i < 95; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2 + 0.5,
+          speedX: (Math.random() - 0.5) * 0.6,
+          speedY: (Math.random() - 0.5) * 0.6,
+          opacity: Math.random() * 0.5 + 0.2
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(176, 0, 32, ${p.opacity})`;
+        ctx.fill();
+
+        p.x += p.speedX;
+        p.y += p.speedY;
+
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+      });
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      createParticles();
+    });
+
+    createParticles();
+    animateParticles();
+
+    /* ===================== */
+    /* SCROLL REVEAL */
+    /* ===================== */
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+      reveals.forEach(box => {
+        const top = box.getBoundingClientRect().top;
+        const bottom = box.getBoundingClientRect().bottom;
+
+        const isVisible = top < window.innerHeight - 100 && bottom > 100;
+
+        if (isVisible) {
+          box.classList.add("show");
+        } else {
+          box.classList.remove("show");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    /* ===================== */
+    /* RELEASES SEARCH + FILTER */
+    /* ===================== */
+    const searchInput = document.getElementById("hubSearch");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const hubCards = document.querySelectorAll(".hub-card");
+
+    let activeFilter = "all";
+
+    function updateHub() {
+      const query = searchInput.value.toLowerCase();
+
+      hubCards.forEach(card => {
+        const title = card.querySelector("h3").innerText.toLowerCase();
+        const desc = card.querySelector("p").innerText.toLowerCase();
+        const category = card.getAttribute("data-category");
+
+        const matchesSearch = title.includes(query) || desc.includes(query);
+        const matchesFilter = activeFilter === "all" || category === activeFilter;
+
+        card.style.display = (matchesSearch && matchesFilter) ? "flex" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", updateHub);
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        activeFilter = btn.getAttribute("data-filter");
+        updateHub();
+      });
+    });
+
+    /* ===================== */
+    /* CONTACT FORM */
+    /* ===================== */
+    const form = document.getElementById("contactForm");
+    const statusBox = document.getElementById("sendStatus");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      statusBox.innerText = "[SYSTEM] Encrypting message...";
+      radarBeep();
+
+      emailjs.sendForm(
+        "service_evrwf35",
+        "template_t7pntb8",
+        this
+      ).then(() => {
+        statusBox.innerText = "[SUCCESS] MESSAGE TRANSMITTED";
+        radarBeep();
+        form.reset();
+      }, (error) => {
+        statusBox.innerText = "[ERROR] Transmission failed";
+        console.log(error);
+      });
+    });
+  </script>
+
 </body>
 </html>
